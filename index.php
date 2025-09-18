@@ -20,12 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'], $_POST['email
     $email = $conn->real_escape_string($_POST['email']);
     $sql = "INSERT INTO users (name, email, created_at) VALUES ('$name', '$email', NOW())";
     $conn->query($sql);
-    header('Location: mail.php?name=' . urlencode($name) . '&email=' . urlencode($email));
-    exit;
 }
 ?>
 <h1>Signup</h1>
-<form method="POST">
+<form method="POST" action="mail.php">
     <input name="name" placeholder="Name" required>
     <input name="email" type="email" placeholder="Email" required>
     <button type="submit">Sign Up</button>

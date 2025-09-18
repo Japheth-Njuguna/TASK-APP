@@ -1,12 +1,18 @@
 <?php
-require_once 'db.php';
-$result = $conn->query("SELECT name, email, created_at FROM users ORDER BY created_at DESC");
-print "<h1>Users List</h1><ol>";
-$num = 1;
-while ($row = $result->fetch_assoc()) {
-    print "<li>" . htmlspecialchars($row['name']) . " (" . htmlspecialchars($row['email']) . ")" . "</li>";
-    $num++;
-}
-print "</ol>";
-$conn->close();
+require 'db_connect.php'; // your PDO/MySQLi connection
+
+$stmt = $pdo->query("SELECT id, name, email FROM users ORDER BY name ASC");
+$users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
+<!DOCTYPE html>
+<html>
+<head><title>User List</title></head>
+<body>
+<h2>Registered Users</h2>
+<ol>
+<?php foreach ($users as $user): ?>
+    <li><?= htmlspecialchars($user['name']) ?> – <?= htmlspecialchars($user['email']) ?></li>
+<?php endforeach; ?>
+</ol>
+</body>
+</html>
